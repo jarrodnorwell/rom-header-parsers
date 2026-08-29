@@ -3,10 +3,13 @@ Bunch of ROM header parsing tools written in multiple languages for multiple gam
 
 # Documentation
 - [Game Boy](documentation/GB.md)
+- [Game Boy Advance](documentation/GBA.md)
 - [SEGA Genesis / Mega Drive](documentation/GENESIS_MD.md)
 
 # C++
 - [x] Game Boy
     - [Source Code](cpp/gb/main.cpp)
+- [x] Game Boy Advance
+    - [Source Code](cpp/gba/main.cpp)
 - [x] SEGA Genesis / Mega Drive
     - [Source Code](cpp/genesis_md/main.cpp)

@@ -3,7 +3,7 @@ Documentation pertaining to the ROM header of Game Boy game roms
 
 | Offset | Size (in bytes) | Description |
 | :--- | :--- | :--- |
-| 0x100 | 0x04 | Entry Point |
+| 0x100 | 0x04 | ROM Entry Point |
 | 0x104 | 0x2F | Nintendo Logo |
 | 0x134 | 0x0F | Title |
 | 0x13F | 0x04 | Manufacturer Code |
