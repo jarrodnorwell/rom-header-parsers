@@ -38,8 +38,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x2F]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              std::string result;
              for (auto &byte : value)
@@ -77,8 +77,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x01]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              std::map<uint8_t, std::string> values{
                  {0x00, "DMG Mode Only (0x00)"},
@@ -115,8 +115,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x01]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              std::map<uint8_t, std::string> values{
                  {0x00, "ROM Only (0x00)"},
@@ -156,8 +156,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x01]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              std::map<uint8_t, std::string> values{
                  {0x00, "32 KiB (No ROM Banking) (0x00)"},
@@ -179,8 +179,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x01]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              std::map<uint8_t, std::string> values{
                  {0x00, "None (0x00)"},
@@ -195,8 +195,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x01]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              std::map<uint8_t, std::string> values{
                  {0x00, "Japanese (0x00)"},
@@ -209,8 +209,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x01]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              uint8_t result{value[0]};
 
@@ -223,8 +223,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x01]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              uint8_t result{value[0]};
 
@@ -234,8 +234,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x01]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              uint8_t result{value[0]};
 
@@ -245,8 +245,8 @@ int main(int argc, char *argv[])
          [](std::ifstream &stream, int offset, int bytes)
          {
              stream.seekg(offset, std::ios::beg);
-             uint8_t value[0x02]{};
-             stream.read(reinterpret_cast<char *>(value), bytes);
+             std::vector<uint8_t> value(bytes);
+             stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
              uint16_t result{
                  static_cast<uint16_t>(

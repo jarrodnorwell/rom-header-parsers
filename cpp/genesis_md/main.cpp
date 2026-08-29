@@ -109,15 +109,15 @@ int main(int argc, char *argv[])
 		 [](std::ifstream &stream, int offset, int bytes)
 		 {
 			 stream.seekg(offset, std::ios::beg);
-			 uint8_t value[0x2]{};
-			 stream.read(reinterpret_cast<char *>(value), bytes);
+			 std::vector<uint8_t> value(bytes);
+			 stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
 			 uint16_t result{
 				 static_cast<uint16_t>(
 					 to_u16(value[0], 8) |
 					 to_u16(value[1], 0))};
 
-			 printf("ROM Checksum: 0x%04X\n", result);
+			 printf("Checksum: 0x%04X\n", result);
 		 }},
 		{{0x190, 0x10},
 		 [](std::ifstream &stream, int offset, int bytes)
@@ -156,8 +156,8 @@ int main(int argc, char *argv[])
 		 [](std::ifstream &stream, int offset, int bytes)
 		 {
 			 stream.seekg(offset, std::ios::beg);
-			 uint8_t value[0x8]{};
-			 stream.read(reinterpret_cast<char *>(value), bytes);
+			 std::vector<uint8_t> value(bytes);
+			 stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
 			 uint32_t start_result{
 				 to_u32(value[0], 24) |
@@ -177,8 +177,8 @@ int main(int argc, char *argv[])
 		 [](std::ifstream &stream, int offset, int bytes)
 		 {
 			 stream.seekg(offset, std::ios::beg);
-			 uint8_t value[0x8]{};
-			 stream.read(reinterpret_cast<char *>(value), bytes);
+			 std::vector<uint8_t> value(bytes);
+			 stream.read(reinterpret_cast<char *>(value.data()), bytes);
 
 			 uint32_t start_result{
 				 to_u32(value[0], 24) |
