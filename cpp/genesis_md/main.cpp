@@ -117,7 +117,7 @@ int main(int argc, char *argv[])
 					 to_u16(value[0], 8) |
 					 to_u16(value[1], 0))};
 
-			 printf("Checksum: 0x%04X\n", result);
+			 printf("ROM Checksum: 0x%04X\n", result);
 		 }},
 		{{0x190, 0x10},
 		 [](std::ifstream &stream, int offset, int bytes)
